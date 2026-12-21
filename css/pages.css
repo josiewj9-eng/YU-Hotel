@@ -1,0 +1,109 @@
+/* 其他页面专属样式：全部沿用首页的语言——晕染首屏、三栏晕染分区、Heldane 衬线 + Founders 细无衬线、大写字距小字、细分隔线。
+   全站两个字族、常规字重；深红只出现在预订页的提交按钮。 */
+
+/* 当前页导航下划线 */
+.nav ul a.cur::after{transform:none}
+
+/* 页面首屏：与首页同一个 .w4，只是标志不轮换；.short 用于预订页 */
+.w4.short{height:72vh}
+.w4 .pk{opacity:.85;margin-bottom:-24px}
+.zms.one{height:210px}.zms.one .zm svg{height:100%}
+.zms.br{height:190px}
+/* The previous SVGs reserved about 20% of their height as padding. */
+.zm .sub-logo{width:100%;height:80%;object-fit:contain}
+
+/* 三栏 / 两栏晕染分区：上滑时从晕染变成照片（--p 由 site.js 按滚动写入） */
+.w4g.two{grid-template-columns:repeat(2,1fr)}
+.w4g.four{grid-template-columns:repeat(4,1fr)}
+a.zp{color:var(--paper)}
+.zp .zimg{position:absolute;inset:0;aspect-ratio:auto;margin:0;clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+.zimg img{transform:scale(calc(1.15 - var(--p,0) * .15));transform-origin:50% 100%}
+.zimg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 58%);opacity:var(--p,0)}
+.zp .zmeta{position:relative;display:flex;justify-content:space-between;gap:20px;padding-top:14px;border-top:1px solid rgba(234,227,216,.35);font-size:10px;opacity:.9}
+.zp .zmeta em{font-style:normal;opacity:.65}
+
+/* 米白正文区 */
+.sec{padding:160px 48px;background:var(--paper);color:var(--ink)}
+.sec+.sec{padding-top:0}
+.k{display:block;margin-bottom:26px;opacity:.7}
+.lead{font-size:56px;line-height:1.06;letter-spacing:-.01em;color:var(--navy);max-width:18ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.duo .tx{font-size:17px;line-height:1.6;max-width:36ch}
+.rows{margin-top:80px}
+.row{display:grid;grid-template-columns:1.1fr 140px 1.5fr 180px;gap:30px;align-items:baseline;padding:30px 0;border-top:1px solid rgba(0,0,0,.14)}
+.row .d{font-size:28px;line-height:1.1}.row .m{font-size:10px;opacity:.65}.row p{opacity:.8}.row .r{text-align:right;font-size:13px}
+.row .r em,.sample{font-style:normal;opacity:.55;font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-left:.5em;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:70px}
+.grid3 div{padding:28px 0 34px;border-top:1px solid rgba(0,0,0,.14)}
+.grid3 .d{font-size:24px;margin-bottom:10px}.grid3 p{opacity:.8;max-width:32ch}
+.hours{display:flex;gap:60px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(0,0,0,.14)}
+.hours span{display:block;font-size:10px;opacity:.65;margin-bottom:6px}.hours div{font-size:15px}
+.menu-c{max-width:760px;margin:0 auto;text-align:center}
+.menu-c .lead{margin:12px auto 0;max-width:none}
+.menu-c ol{list-style:none;margin-top:60px;text-align:left}
+.menu-c li{display:grid;grid-template-columns:1fr auto;gap:4px 30px;padding:24px 0;border-top:1px solid rgba(0,0,0,.14)}
+.menu-c li .d{font-size:24px}.menu-c li .o{font-size:10px;opacity:.65;align-self:center}.menu-c li p{grid-column:1/-1;opacity:.75}
+.menu-c .pr{margin-top:30px;font-size:10px;opacity:.75}
+
+/* 时间线（札记页） */
+.tl article{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:baseline;padding:50px 0;border-top:1px solid rgba(0,0,0,.14)}
+.tl .y{font-size:64px;line-height:1;letter-spacing:-.02em;color:var(--navy)}
+.tl p{font-family:var(--d);font-size:28px;line-height:1.3;max-width:26ch}
+
+/* 结尾晕染条：与首屏同一套晕染 */
+.cta{position:relative;overflow:hidden;color:var(--paper);padding:170px 48px;text-align:center}
+.cta .wash{inset:-30%}
+.cta>*:not(.wash):not(.grain){position:relative;z-index:1}
+.cta .lead{color:inherit;margin:0 auto;max-width:16ch}
+.cta p{margin:22px auto 0;max-width:40ch;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 44px;margin-top:44px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.22em;font-size:11px;transition:letter-spacing .4s}
+.btn:hover{letter-spacing:.3em}
+
+/* 预订表单 */
+.bookf{display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:start}
+.fld{display:block;padding:18px 0 14px;border-bottom:1px solid rgba(0,0,0,.2)}
+.fld span{display:block;font-size:10px;opacity:.65;margin-bottom:8px}
+.fld input,.fld select,.fld textarea{width:100%;border:0;background:none;font-size:20px;font-family:var(--d);outline:none;padding:2px 0;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.fld textarea{font-family:var(--u);font-weight:300;font-size:15px;resize:vertical;min-height:70px}
+.fld:focus-within{border-bottom-color:var(--navy)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 10px}
+.rsel label{cursor:pointer;display:block;position:relative}
+.rsel input{position:absolute;opacity:0}
+.rsel .sw{display:block;width:100%;aspect-ratio:1;object-fit:cover;opacity:.5;transition:opacity .4s}
+.rsel .rn{display:block;margin-top:10px;font-family:var(--d);font-size:18px;opacity:.55;transition:opacity .4s}
+.rsel input:checked~.sw,.rsel input:checked~.rn{opacity:1}
+.rsel input:checked~.sw{outline:1px solid var(--navy);outline-offset:4px}
+.rsel input:focus-visible~.sw{outline:2px solid var(--navy);outline-offset:4px}
+.sum{position:sticky;top:120px;padding:40px;border:1px solid rgba(0,0,0,.14)}
+.sum .d{font-size:30px;line-height:1.1;margin-top:14px}
+.sum dl{margin:30px 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
+.sum dt{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.22em;align-self:center}
+.sum dd{text-align:right}
+.sum .tot{padding-top:18px;border-top:1px solid rgba(0,0,0,.14);display:flex;justify-content:space-between;align-items:baseline}
+.sum .tot .d{font-size:26px;margin:0}
+/* 全页唯一一处深红 */
+.submit{width:100%;height:56px;margin-top:30px;border:0;background:#633C34;color:var(--paper);text-transform:uppercase;letter-spacing:.22em;font:inherit;font-size:11px;cursor:pointer;transition:letter-spacing .4s}
+.submit:hover{letter-spacing:.3em}
+.fine{margin-top:16px;font-size:12px;opacity:.65}
+.done{display:none;margin-top:22px;font-family:var(--d);font-size:20px;color:var(--navy)}
+.sent .done{display:block}
+
+@media(max-width:700px){
+  .w4.short{height:78vh}
+  .zms.one{height:140px}.zms.br{height:120px}.w4 .pk{margin-bottom:-12px}
+  .w4g.two,.w4g.four{grid-template-columns:1fr}
+  .sec{padding:80px 22px}.lead{font-size:36px}
+  .duo{grid-template-columns:1fr;gap:28px}.duo .tx{font-size:16px}
+  .rows{margin-top:44px}.row{grid-template-columns:1fr auto;gap:6px 20px}.row p,.row .r{grid-column:1/-1}.row .r{text-align:left}
+  .grid3{grid-template-columns:1fr;margin-top:40px}
+  .hours{flex-wrap:wrap;gap:22px 40px}
+  .tl article{grid-template-columns:1fr;gap:12px;padding:36px 0}.tl .y{font-size:44px}.tl p{font-size:22px}
+  .cta{padding:110px 22px}
+  .bookf{grid-template-columns:1fr;gap:50px}.r2{grid-template-columns:1fr;gap:0}.rsel{gap:10px}.rsel .rn{font-size:14px}
+  .sum{position:static;padding:28px 22px}
+}
+
+/* Lifestyle collection: product descriptions, without treatment times or prices. */
+.collection .row{grid-template-columns:1fr 1.5fr}
+@media(max-width:700px){.collection .row{grid-template-columns:1fr;gap:10px}.collection .row p{grid-column:auto}}

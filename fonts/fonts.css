@@ -1,0 +1,7 @@
+/* 只保留 W4 页面用到的字体（T1：Heldane Display + Founders Grotesk），与品牌工具 fonts/fonts.css 中的写法相同。Trial 字体仅用于非营利学生作品。 */
+@font-face{font-family:'Test Heldane Display';src:url(TestHeldaneDisplay-Regular.otf);font-weight:400;font-style:normal}
+@font-face{font-family:'Test Heldane Display';src:url(TestHeldaneDisplay-RegularItalic.otf);font-weight:400;font-style:italic}
+@font-face{font-family:'Test Founders Grotesk';src:url(TestFoundersGrotesk-Light.otf);font-weight:300;font-style:normal}
+@font-face{font-family:'Test Founders Grotesk';src:url(TestFoundersGrotesk-LightItalic.otf);font-weight:300;font-style:italic}
+@font-face{font-family:'Test Founders Grotesk';src:url(TestFoundersGrotesk-Regular.otf);font-weight:400 700;font-style:normal}
+@font-face{font-family:'思源宋体 CN';src:url(SourceHanSerifCN-subset.woff2) format('woff2');font-weight:400}
